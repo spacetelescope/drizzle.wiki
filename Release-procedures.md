@@ -1,11 +1,11 @@
-We assume you have a local clone of your fork of https://github.com/spacetelescope/jwst and that `origin` points to your fork and `upstream` points the central repo.  I.e. the following (or ssh equivalents):
+We assume you have a local clone of your fork of https://github.com/spacetelescope/drizzle and that `origin` points to your fork and `upstream` points the central repo.  I.e. the following (or ssh equivalents):
 
 ```
 $ git remote -v
-origin	https://github.com/jdavies-st/jwst.git (fetch)
-origin	https://github.com/jdavies-st/jwst.git (push)
-upstream	https://github.com/spacetelescope/jwst.git (fetch)
-upstream	https://github.com/spacetelescope/jwst.git (push)
+origin	https://github.com/jdavies-st/drizzle.git (fetch)
+origin	https://github.com/jdavies-st/drizzle.git (push)
+upstream	https://github.com/spacetelescope/drizzle.git (fetch)
+upstream	https://github.com/spacetelescope/drizzle.git (push)
 ```
 
 ## Prepare master branch for release
@@ -20,7 +20,7 @@ These steps should be undertaken on the master branch:
 
 ## Prepare the release branch
 
-If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist and patch may include everything on `master` or need cherry-picking. Following *one of* the next 3 options accordingly. _The following steps assume that the `spacetelescope/jwst` remote is named `upstream`, just as above._
+If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist and patch may include everything on `master` or need cherry-picking. Following *one of* the next 3 options accordingly. _The following steps assume that the `spacetelescope/drizzle` remote is named `upstream`, just as above._
 
 ### Option 1: Major or minor version release
 
@@ -34,7 +34,7 @@ If you're making a major or minor version release, then the release branch will 
 
        $ git log
 
-3. Create a new release branch. The name of the release branch should share the major and minor version of your release version, but the patch version should be x. For example, when releasing `0.16.0`, name the branch `0.16.x`.
+3. Create a new release branch. The name of the release branch should share the major and minor version of your release version, but the patch version should be x. For example, when releasing `1.2.0`, name the branch `1.2.x`.
 
        $ git checkout -b a.b.x upstream/master
 
@@ -46,7 +46,7 @@ Github actions CI should notice the updated branch and run the tests which you c
 
 ### Option 2: Patch release (including all of `master`)
 
-If your patch release will include everything on master, the procedure is very similar to a major/minor release, but the release branch will already exist. So if you need to deliver a `0.16.1` patch to `0.16.0`, then you will do your work in branch `0.16.x`.
+If your patch release will include everything on master, the procedure is very similar to a major/minor release, but the release branch will already exist. So if you need to deliver a `1.2.1` patch to `1.2.0`, then you will do your work in branch `1.2.x`.
 
 1. Checkout and freshen release branch (this assumes that your local branch is already tracking `upstream/a.b.x`):
 
@@ -62,11 +62,11 @@ If your patch release will include everything on master, the procedure is very s
 
        $ git push upstream HEAD
 
-Github actions CI should notice the updated branch and run the tests which you can check [here](https://github.com/spacetelescope/jwst/actions). Wait until the build passes before proceeding.
+Github actions CI should notice the updated branch and run the tests which you can check [here](https://github.com/spacetelescope/drizzle/actions). Wait until the build passes before proceeding.
 
 ### Option 3: Patch release (requiring cherry-picking from `master`)
 
-In the case of a patch release, the release branch will already exist.  So if you need to deliver a `0.16.1` patch to `0.16.0`, then you will do your work in branch `0.16.x`.
+In the case of a patch release, the release branch will already exist.  So if you need to deliver a `1.2.1` patch to `1.2.0`, then you will do your work in branch `1.2.x`.
 
 1. Checkout and freshen release branch (this assumes that your local branch is already tracking `upstream/a.b.x`):
 
@@ -81,56 +81,21 @@ In the case of a patch release, the release branch will already exist.  So if yo
 
        $ git push upstream HEAD
 
-Github actions CI should notice the updated branch and run the tests which you can check [here](https://github.com/spacetelescope/jwst/actions). Wait until the build passes before proceeding.
-
-Note, for a patch release where the release branch is diverging from `master`, you will have to run the regression tests on this branch and have them pass to be able to do the automated release to DMS.  See the DMS release section below for details.
-
-#### Cherry-picking tips
-
-
-A bug needs to be fixed in 0.16.0. It is also present on master.
-
-Fix the bug on `master` through a PR.  Merge it and get the hash of the commit. As an example, let's say the commit hash is `f41120e`.
-
-Cherry pick all commits that need to be included in the patch release.
-
-    $ git cherry-pick -x f41120e
-
-If there are conflicts resolve them before you continue with other commits. In general start with the oldest commit so that conflicts are minimized.
-
-Sometimes a commit is a merge commit with more than one parent. The above command will fail with an error message:
-
-```
-error: Commit f41120e is a merge but no -m option was given.
-fatal: cherry-pick failed
-```
-This [discussion](https://stackoverflow.com/questions/12626754/git-cherry-pick-syntax-and-merge-branches) is helpful:
-
-In this case look at the parents and choose which one is the ancestor. The command then is
-
-```
-git cherry-pick -x -m 1 f41120e
-```
-
-This tells git to use the first parent.
-
-Use `git show` to verify what changes are going in the branch.
-
-Github actions CI should notice the updated branch and run the tests which you can check [here](https://github.com/spacetelescope/jwst/actions). Wait until the build passes before proceeding.
+Github actions CI should notice the updated branch and run the tests which you can check [here](https://github.com/spacetelescope/drizzle/actions). Wait until the build passes before proceeding.
 
 ## Create the release tag locally
 
 At this point, you should have the release branch checked out and ready to tag.
 
-1. Create an annotated tag with a name that matches your intended release and a useful message.  For our purposes, having the DMS Build number that this tag goes with is the current useful message:
+1. Create an annotated tag with a name that matches your intended release and a useful message.
 
-       $ git tag -a a.b.c -m "JWST DMS Build x.y"
+       $ git tag -a a.b.c -m "Tagging a.b.c on release branch a.b.x"
 
 ## Publish to test.pypi.org
 
 This step is optional, but it is a good sanity check, especially if there's been any changes to the install procedure (i.e. `setup.py`, `setup.cfg`, `pyproject.toml`) since the last release, or if there's been any changes to the README or anything else that gets included in `long_description` in `setup.cfg`.
 
-This step requires permissions to write to test.pypi.org for `jwst`.
+This step requires permissions to write to test.pypi.org for `drizzle`.
 
 Before proceeding, you will need to `pip install twine build`.
 
@@ -152,13 +117,12 @@ Before proceeding, you will need to `pip install twine build`.
 
 4. Check that it looks good on [the test server](https://test.pypi.org/project/jwst/).  Make sure it installs without errors in a new virtual env:
 
-       $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple jwst[test]==a.b.c
-       $ pip install pytest-xdist
+       $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple drizzle[test]==a.b.c
 
 5. Run the tests on the installed package.  Change to a directory that does not contain the `jwst` source and confirm that tests pass on the installed package.
 
        $ pushd /
-       $ pytest -n auto --pyargs jwst
+       $ pytest --pyargs jwst
        $ popd
 
 6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
@@ -169,13 +133,13 @@ Before proceeding, you will need to `pip install twine build`.
 
        $ git push upstream a.b.c
 
-2. Go to https://github.com/spacetelescope/jwst/releases and draft a new release with the existing `a.b.c` tag used above.  Use a release title "JWST Build x.y rcN" where N is the current release candidate for DMS, and include the changelog.  We can always remove the "rcN" part from the title later if, say, rc3 turns out to be the final release.  When saved, this will kick off the Github action to deliver the package to Pypi officially.
+2. Go to https://github.com/spacetelescope/jwst/releases and draft a new release with the existing `a.b.c` tag used above. When saved, this will kick off the Github action to deliver the package to Pypi officially.
 
 3. Check that it was delivered to Pypi (https://pypi.org/project/jwst/).
 
 ## Maintain the stable branch (if necessary)
 
-The `stable` branch points to the latest official release of `jwst`.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
+The `stable` branch points to the latest official release of `drizzle`.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
 
 ```
 $ git checkout stable
