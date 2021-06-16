@@ -39,7 +39,7 @@ If you're making a major or minor version release, then the release branch will 
 
        $ git push -u upstream HEAD
 
-Github actions CI should notice the updated branch and run the tests which you can check [here](https://github.com/spacetelescope/jwst/actions). Wait until the build passes before proceeding.
+Github actions CI should notice the updated branch and run the tests which you can check [here](https://github.com/spacetelescope/drizzle/actions). Wait until the build passes before proceeding.
 
 ### Option 2: Patch release (including all of `master`)
 
@@ -112,14 +112,14 @@ Before proceeding, you will need to `pip install twine build`.
        $ twine check --strict dist/*
        $ twine upload --repository testpypi dist/*
 
-4. Check that it looks good on [the test server](https://test.pypi.org/project/jwst/).  Make sure it installs without errors in a new virtual env:
+4. Check that it looks good on [the test server](https://test.pypi.org/project/drizzle/).  Make sure it installs without errors in a new virtual env:
 
        $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple drizzle[test]==a.b.c
 
-5. Run the tests on the installed package.  Change to a directory that does not contain the `jwst` source and confirm that tests pass on the installed package.
+5. Run the tests on the installed package.  Change to a directory that does not contain the `drizzle` source and confirm that tests pass on the installed package.
 
        $ pushd /
-       $ pytest --pyargs jwst
+       $ pytest --pyargs drizzle
        $ popd
 
 6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
@@ -130,9 +130,9 @@ Before proceeding, you will need to `pip install twine build`.
 
        $ git push upstream a.b.c
 
-2. Go to https://github.com/spacetelescope/jwst/releases and draft a new release with the existing `a.b.c` tag used above. When saved, this will kick off the Github action to deliver the package to Pypi officially.
+2. Go to https://github.com/spacetelescope/drizzle/releases and draft a new release with the existing `a.b.c` tag used above. When saved, this will kick off the Github action to deliver the package to Pypi officially.
 
-3. Check that it was delivered to Pypi (https://pypi.org/project/jwst/).
+3. Check that it was delivered to Pypi (https://pypi.org/project/drizzle/).
 
 ## Maintain the stable branch (if necessary)
 
