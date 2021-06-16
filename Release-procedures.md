@@ -25,8 +25,7 @@ If you're making a major or minor version release, then the release branch will 
 1. Update pointer to `master`:
 
        $ git fetch upstream
-       $ git checkout master
-       $ git pull upstream master
+       $ git checkout upstream/master
 
 2. Verify that the last commit in the log is as expected:
 
