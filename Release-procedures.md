@@ -134,16 +134,6 @@ Before proceeding, you will need to `pip install twine build`.
 
 3. Check that it was delivered to Pypi (https://pypi.org/project/drizzle/).
 
-## Maintain the stable branch (if necessary)
-
-The `stable` branch points to the latest official release of `drizzle`.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
-
-```
-$ git checkout stable
-$ git reset --hard a.b.c
-$ git push upstream stable --force
-```
-
 ## Prepare master for further development
 
 Create and merge a PR to `master` updating `CHANGES.rst`, opening it up for new features and bugfixes.  The diff should look something like this
